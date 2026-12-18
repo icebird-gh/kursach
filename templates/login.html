@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Газява{% endblock %}
+
+{% block content %}
+<section class="section content-section">
+    <div class="container auth-container">
+        <div class="form-card">
+            <h1 class="title is-3">Вход в аккаунт</h1>
+            <p class="form-intro">Введите почту и пароль, чтобы открыть свой список задач.</p>
+
+            {% if error %}
+                <div class="notification is-danger is-light">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/login">
+                <input type="hidden" name="next" value="{{ next_url }}">
+
+                <div class="field">
+                    <label class="label" for="email">Почта</label>
+                    <div class="control">
+                        <input class="input" id="email" name="email" type="email"
+                               maxlength="150" required autocomplete="email"
+                               value="{{ email_value }}" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="password">Пароль</label>
+                    <div class="control">
+                        <input class="input" id="password" name="password" type="password" maxlength="60"
+                               required autocomplete="current-password" placeholder="Ваш пароль">
+                    </div>
+                </div>
+
+                <button class="button is-primary is-fullwidth  mt-4" type="submit">Войти</button>
+            </form>
+
+            <p class="auth-switch">Ещё нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

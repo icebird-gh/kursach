@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка {{ status_code }} — Газява{% endblock %}
+
+{% block content %}
+<section class="section content-section">
+    <div class="container narrow-container">
+        <div class="info-card error-card">
+            <p class="eyebrow">ЧТО-ТО ПОШЛО НЕ ТАК</p>
+            <h1 class="title is-2">{{ status_code }}</h1>
+            <p>{{ message }}</p>
+            <a class="button is-primary mt-4" href="/">На главную</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

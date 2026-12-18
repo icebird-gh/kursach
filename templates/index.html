@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Мои задачи — Газява{% endblock %}
+
+{% block content %}
+<section class="section content-section">
+    <div class="container content-container">
+        <div class="page-heading">
+            <div>
+                <h1 class="title is-2">Мои задачи</h1>
+                <p class="subtitle is-6">Сделал дело — гуляй смело</p>
+            </div>
+            <a class="button is-primary " href="/tasks/new">
+                <span class="button-plus">＋</span>
+                Создать задачу
+            </a>
+        </div>
+
+        {% if user %}
+            {% if tasks %}
+                <div class="task-list">
+                    {% for task in tasks %}
+                        <article class="task-row">
+                            <a class="task-title {% if task.is_done %}task-completed{% endif %}"
+                               href="/tasks/{{ task.id }}/edit">
+                                {{ task.title }}
+                            </a>
+
+                            <details class="task-menu">
+                                <summary aria-label="Действия с задачей">•••</summary>
+                                <div class="task-menu-panel">
+                                    <form method="post" action="/tasks/{{ task.id }}/toggle">
+                                        <button class="task-menu-action" type="submit">
+                                            {% if task.is_done %}Вернуть в активные{% else %}Выполнено{% endif %}
+                                        </button>
+                                    </form>
+                                    <form method="post" action="/tasks/{{ task.id }}/delete">
+                                        <button class="task-menu-action is-danger-text" type="submit">Удалить</button>
+                                    </form>
+                                </div>
+                            </details>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">✳</div>
+                    <h2 class="title is-4">Пока нет задач</h2>
+                    <p>Создайте первую задачу — и пусть день станет немного организованнее.</p>
+                    <a class="button is-primary mt-4" href="/tasks/new">Создать первую задачу</a>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">✳</div>
+                <h2 class="title is-4">Ваш список начинается здесь</h2>
+                <p>Войдите или зарегистрируйтесь, чтобы создавать и сохранять личные задачи.</p>
+                <a class="button is-primary mt-4" href="/login">Войти в аккаунт</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

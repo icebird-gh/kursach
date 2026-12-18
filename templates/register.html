@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Газява{% endblock %}
+
+{% block content %}
+<section class="section content-section">
+    <div class="container auth-container">
+        <div class="form-card">
+            <h1 class="title is-3">Регистрация</h1>
+            <p class="form-intro">Аккаунт нужен, чтобы задачи сохранялись только у вас.</p>
+
+            {% if error %}
+                <div class="notification is-danger is-light">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/register">
+
+                <div class="field">
+                    <label class="label" for="email">Почта</label>
+                    <div class="control">
+                        <input class="input" id="email" name="email" type="email"
+                               maxlength="150" required autocomplete="email"
+                               value="{{ email_value }}" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="password">Пароль</label>
+                    <div class="control">
+                        <input class="input" id="password" name="password" type="password"
+                               minlength="8" maxlength="60" required autocomplete="new-password"
+                               placeholder="Не менее 8 символов">
+                    </div>
+                    <p class="help">От 8 до 60 символов.</p>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="password_repeat">Повторите пароль</label>
+                    <div class="control">
+                        <input class="input" id="password_repeat" name="password_repeat" type="password"
+                               minlength="8" maxlength="60" required autocomplete="new-password"
+                               placeholder="Введите пароль ещё раз">
+                    </div>
+                </div>
+
+                <button class="button is-primary is-fullwidth mt-4" type="submit">Создать аккаунт</button>
+            </form>
+
+            <p class="auth-switch">Уже зарегистрированы? <a href="/login">Войти</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

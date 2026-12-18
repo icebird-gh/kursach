@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Газява — список задач{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/bulma.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="container nav-inner" aria-label="Главная навигация">
+            <a class="brand" href="/" aria-label="Газява — на главную">
+                <img src="{{ url_for('static', path='/images/super-logo.png') }}" alt="Газява" class="site-logo">
+            </a>
+
+            <div class="nav-links">
+                {% if user %}
+                <a class="button is-light nav-button" href="/account">Личный кабинет</a>
+                {% else %}
+                <a class="button is-primary nav-button" href="/login">Войти</a>
+                {% endif %}
+                <a class="button is-white nav-button" href="/about">О нас</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Газява · список задач</span>
+            <span>Маленькие шаги — маленькие результаты</span>
+        </div>
+    </footer>
+</body>
+
+</html>

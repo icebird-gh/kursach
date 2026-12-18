@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — Газява{% endblock %}
+
+{% block content %}
+<section class="section content-section">
+    <div class="container account-container">
+        <div class="page-heading account-heading">
+            <div>
+                <h1 class="title is-2">Личный кабинет</h1>
+                <p class="subtitle is-6">Здесь можно изменить данные аккаунта.</p>
+            </div>
+        </div>
+
+        <div class="account-email-box">
+            <span class="account-label">Текущая почта</span>
+            <strong>{{ user.email }}</strong>
+        </div>
+
+        {% if message %}
+        <div class="notification {% if message_type == 'success' %}is-success{% else %}is-danger{% endif %} is-light">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <div class="account-grid">
+            <div class="form-card">
+                <h2 class="title is-4">Изменить почту</h2>
+                <form method="post" action="/account/email">
+
+                    <div class="field">
+                        <label class="label" for="email">Новая почта</label>
+                        <div class="control">
+                            <input class="input" id="email" name="email" type="email" maxlength="150" required
+                                value="{{ new_email }}" placeholder="new@example.com">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="email_current_password">Текущий пароль</label>
+                        <div class="control">
+                            <input class="input" id="email_current_password" name="current_password" type="password"
+                                maxlength="60" required autocomplete="current-password" placeholder="Текущий пароль">
+                        </div>
+                    </div>
+
+                    <button class="button is-primary" type="submit">Сохранить почту</button>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <h2 class="title is-4">Изменить пароль</h2>
+                <form method="post" action="/account/password">
+
+                    <div class="field">
+                        <label class="label" for="password_current">Текущий пароль</label>
+                        <div class="control">
+                            <input class="input" id="password_current" name="current_password" type="password"
+                                maxlength="60" required autocomplete="current-password" placeholder="Текущий пароль">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="new_password">Новый пароль</label>
+                        <div class="control">
+                            <input class="input" id="new_password" name="new_password" type="password" minlength="8"
+                                maxlength="60" required autocomplete="new-password" placeholder="От 8 символов">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="password_repeat">Повторите новый пароль</label>
+                        <div class="control">
+                            <input class="input" id="password_repeat" name="password_repeat" type="password"
+                                minlength="8" maxlength="60" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <button class="button is-primary" type="submit">Изменить пароль</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="account-actions">
+            <form method="post" action="/logout">
+                <button class="button is-light" type="submit">Выйти из аккаунта</button>
+            </form>
+            <form method="post" action="/account/delete">
+                <button class="button is-danger is-light" type="submit">Удалить аккаунт</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
