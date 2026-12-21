@@ -4,9 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{% block title %}Газява — список задач{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', path='/css/bulma.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+
+    <link rel="icon" href="{{ url_for('static', path='/images/fav-icon.png') }}" type="image/x-icon">
 </head>
 
 <body>
